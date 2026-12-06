@@ -65,7 +65,7 @@ app.post('/orders', async (req, res) => {
     }
 });
 
-// PUT /lessons/:id - updates any attribute(s) of one lesson (e.g. space, price)
+// PUT /lessons/:id - updates any attribute of one lesson (example space, price)
 app.put('/lessons/:id', async (req, res) => {
     try {
         if (!ObjectId.isValid(req.params.id)) {
@@ -73,8 +73,8 @@ app.put('/lessons/:id', async (req, res) => {
         }
 
         const result = await db.collection('lesson').updateOne(
-            { _id: new ObjectId(req.params.id) },   // which lesson to change
-            { $set: req.body }                      // the new values sent in the body
+            { _id: new ObjectId(req.params.id) },   
+            { $set: req.body }                     
         );
 
         if (result.matchedCount === 0) {

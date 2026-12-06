@@ -1,4 +1,3 @@
-// Run this ONCE to put the 10 lessons into MongoDB Atlas: node seed.js
 const { MongoClient } = require("mongodb");
 
 const lessons = [
@@ -19,8 +18,8 @@ async function seed() {
     await client.connect();
 
     const collection = client.db("afterschool").collection("lesson");
-    await collection.deleteMany({});           // clear old data so we never get duplicates
-    await collection.insertMany(lessons);      // add the 10 lessons
+    await collection.deleteMany({});           
+    await collection.insertMany(lessons);      
 
     console.log("Inserted " + lessons.length + " lessons");
     await client.close();
